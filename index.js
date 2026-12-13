@@ -14,15 +14,17 @@ const origin = new URL(targetUrl).origin;
 async function safeFetch(url, timeoutMs = 8000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const start = Date.now();
   try {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: { "User-Agent": "WebSurgeon-GitHub-Action/1.0" },
     });
     const text = await res.text();
-    return { ok: res.ok, status: res.status, text };
+    const latencyMs = Date.now() - start;
+    return { ok: res.ok, status: res.status, text, headers: res.headers, latencyMs };
   } catch {
-    return { ok: false, status: 0, text: "" };
+    return { ok: false, status: 0, text: "", headers: new Headers(), latencyMs: 0 };
   } finally {
     clearTimeout(timer);
   }
@@ -71,6 +73,26 @@ async function run() {
       name: "Exposed Secrets",
       passed: !/(sk_live_[0-9a-zA-Z]{16,}|AIza[0-9A-Za-z\-_]{35}|AKIA[0-9A-Z]{16})/.test(html),
       detail: "Potential API key or secret pattern exposed in public HTML.",
+    },
+    {
+      name: "CSP Header",
+      passed: Boolean(homeRes.headers.get("content-security-policy")),
+      detail: "Missing Content-Security-Policy header increases XSS risk.",
+    },
+    {
+      name: "HSTS Header",
+      passed: Boolean(homeRes.headers.get("strict-transport-security")),
+      detail: "Missing Strict-Transport-Security (HSTS) header.",
+    },
+    {
+      name: "X-Frame-Options",
+      passed: Boolean(homeRes.headers.get("x-frame-options")),
+      detail: "Missing X-Frame-Options header leaves site open to clickjacking.",
+    },
+    {
+      name: "Response Speed",
+      passed: homeRes.latencyMs > 0 && homeRes.latencyMs < 1500,
+      detail: `Slow server response (${homeRes.latencyMs || "timeout"}ms) hurts SEO & AI crawl budget.`,
     },
   ];
 
