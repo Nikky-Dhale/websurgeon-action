@@ -1,5 +1,5 @@
 name: 'WebSurgeon AI-Readiness & Security Audit'
-description: 'Scan your website for AI-Readiness (GEO), llms.txt, AI crawler access, and exposed secrets. View all errors in GitHub and fix them on WebSurgeon.'
+description: 'Scan any site for AI-Readiness (GEO), llms.txt, AI crawler blocks & secrets. Fix all issues on WebSurgeon.'
 author: 'Nikisha Technologies'
 branding:
   icon: 'shield'
