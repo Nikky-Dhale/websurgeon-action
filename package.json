@@ -1,0 +1,22 @@
+{
+  "name": "websurgeon",
+  "version": "1.0.0",
+  "description": "Instant AI-Readiness (GEO), llms.txt, AI Crawler & Secret Leak scanner. View all errors in CLI/GitHub and fix them on WebSurgeon.",
+  "main": "index.js",
+  "bin": {
+    "websurgeon": "./bin/cli.js"
+  },
+  "keywords": [
+    "ai-seo",
+    "geo",
+    "llms-txt",
+    "security-audit",
+    "websurgeon",
+    "github-action"
+  ],
+  "author": "Nikisha Technologies",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
