@@ -1,0 +1,29 @@
+name: 'WebSurgeon AI-Readiness & Security Audit'
+description: 'Scan your website for AI-Readiness (GEO), llms.txt, AI crawler access, and exposed secrets. View all errors in GitHub and fix them on WebSurgeon.'
+author: 'Nikisha Technologies'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  url:
+    description: 'Target website URL to audit (e.g. https://example.com)'
+    required: true
+  fail-on-score-below:
+    description: 'Optional minimum score (0-100) to pass the check. Leave empty to always pass.'
+    required: false
+    default: '0'
+
+outputs:
+  score:
+    description: 'WebSurgeon AI-Readiness Score (0-100)'
+  grade:
+    description: 'WebSurgeon Grade (A, B, C, D)'
+  issues:
+    description: 'Number of live issues detected'
+  report-url:
+    description: 'Direct URL to fix all issues on WebSurgeon'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
